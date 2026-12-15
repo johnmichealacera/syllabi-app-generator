@@ -1,8 +1,8 @@
 'use client'
 
 import React from 'react'
-import Link from 'next/link'
 import { useSyllabusStore } from '@/lib/store'
+import { AppHeader } from '@/components/AppHeader'
 import { Toolbar } from '@/components/Toolbar'
 import { SyllabusPreview } from '@/components/SyllabusPreview'
 import { SyllabusForm } from '@/components/SyllabusForm'
@@ -12,24 +12,7 @@ export default function EditorPage() {
 
   return (
     <div className="h-screen flex flex-col main-page-container">
-      <div className="bg-primary text-primary-foreground">
-        <div className="px-6 py-4 flex items-start justify-between gap-4">
-          <div>
-            <h1 className="text-2xl font-bold">
-              e-Library Syllabi Management System for BGFC
-            </h1>
-            <p className="text-sm opacity-90">
-              Edit syllabus details and export in the BGFC college format
-            </p>
-          </div>
-          <Link
-            href="/"
-            className="shrink-0 rounded-md border border-primary-foreground/30 px-3 py-1.5 text-sm hover:bg-primary-foreground/10"
-          >
-            ← Templates
-          </Link>
-        </div>
-      </div>
+      <AppHeader subtitle="Edit syllabus details and export in the BGFC college format" />
 
       <Toolbar
         syllabus={syllabus}

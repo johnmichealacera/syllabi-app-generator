@@ -12,6 +12,7 @@ import {
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { useToast } from '@/components/ui/use-toast'
+import { AppHeader } from '@/components/AppHeader'
 import { useSyllabusStore } from '@/lib/store'
 import { useTemplateStore } from '@/lib/template-store'
 import { builtInTemplates, FACULTY_ORDER } from '@/lib/templates'
@@ -75,27 +76,19 @@ export function HomePage() {
 
   return (
     <div className="min-h-screen bg-background">
-      <div className="bg-primary text-primary-foreground">
-        <div className="mx-auto max-w-6xl px-6 py-10">
-          <h1 className="text-3xl font-bold tracking-tight">
-            e-Library Syllabi Management System for BGFC
-          </h1>
-          <p className="mt-2 max-w-2xl text-sm opacity-90">
-            Choose a faculty syllabus template, customize it, then save your own
-            template for other instructors to reuse.
-          </p>
-          <div className="mt-6">
-            <Button
-              variant="secondary"
-              onClick={startBlank}
-              className="bg-white text-primary hover:bg-white/90"
-            >
-              <Plus className="mr-2 h-4 w-4" />
-              Start blank syllabus
-            </Button>
-          </div>
-        </div>
-      </div>
+      <AppHeader
+        variant="hero"
+        subtitle="Choose a faculty syllabus template, customize it, then save your own template for other instructors to reuse."
+      >
+        <Button
+          variant="secondary"
+          onClick={startBlank}
+          className="bg-white text-primary hover:bg-white/90"
+        >
+          <Plus className="mr-2 h-4 w-4" />
+          Start blank syllabus
+        </Button>
+      </AppHeader>
 
       <div className="mx-auto max-w-6xl px-6 py-8 space-y-8">
         <div className="flex flex-wrap gap-2">
