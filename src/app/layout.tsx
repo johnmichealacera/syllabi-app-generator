@@ -6,9 +6,10 @@ import { Toaster } from '@/components/ui/toaster'
 const inter = Inter({ subsets: ['latin'] })
 
 export const metadata: Metadata = {
-  title: 'BGFC Syllabus Generator',
-  description: 'Production-ready web app for generating BGFC formatted syllabi',
-  keywords: ['syllabus', 'BGFC', 'education', 'curriculum', 'generator'],
+  title: 'e-Library Syllabi Management System for BGFC',
+  description:
+    'e-Library syllabi management system for Bucas Grande Foundation College',
+  keywords: ['syllabus', 'BGFC', 'e-library', 'education', 'curriculum'],
   authors: [{ name: 'BGFC Development Team' }],
 }
 

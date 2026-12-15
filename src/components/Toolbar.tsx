@@ -1,20 +1,29 @@
 'use client'
 
-import React from 'react'
-import { Copy, FileDown, FileText, Upload, Download, RotateCcw } from 'lucide-react'
+import React, { useState } from 'react'
+import {
+  Copy,
+  Eraser,
+  FileDown,
+  FileText,
+  RotateCcw,
+  Save,
+} from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { useToast } from '@/components/ui/use-toast'
 import type { Syllabus } from '@/lib/types'
-import { exportToClipboard, exportToJSON, exportToDocx, exportToPDF, importFromJSON } from '@/lib/export'
+import { exportToClipboard, exportToDocx, exportToPDF } from '@/lib/export'
+import { SaveTemplateDialog } from '@/components/SaveTemplateDialog'
 
 interface ToolbarProps {
   syllabus: Syllabus
-  onImport: (data: Partial<Syllabus>) => void
   onReset: () => void
+  onClear: () => void
 }
 
-export function Toolbar({ syllabus, onImport, onReset }: ToolbarProps) {
+export function Toolbar({ syllabus, onReset, onClear }: ToolbarProps) {
   const { toast } = useToast()
+  const [saveOpen, setSaveOpen] = useState(false)
 
   const handleCopy = async () => {
     try {
@@ -23,7 +32,7 @@ export function Toolbar({ syllabus, onImport, onReset }: ToolbarProps) {
         title: 'Copied!',
         description: 'Syllabus copied to clipboard',
       })
-    } catch (error) {
+    } catch {
       toast({
         title: 'Copy failed',
         description: 'Failed to copy to clipboard',
@@ -39,7 +48,7 @@ export function Toolbar({ syllabus, onImport, onReset }: ToolbarProps) {
         title: 'Printing...',
         description: 'Print dialog opened for PDF export',
       })
-    } catch (error) {
+    } catch {
       toast({
         title: 'Export failed',
         description: 'Failed to open print dialog',
@@ -55,7 +64,7 @@ export function Toolbar({ syllabus, onImport, onReset }: ToolbarProps) {
         title: 'Export successful!',
         description: 'DOCX file downloaded',
       })
-    } catch (error) {
+    } catch {
       toast({
         title: 'Export failed',
         description: 'Failed to export DOCX file',
@@ -64,84 +73,81 @@ export function Toolbar({ syllabus, onImport, onReset }: ToolbarProps) {
     }
   }
 
-  const handleExportJSON = () => {
-    try {
-      exportToJSON(syllabus)
-      toast({
-        title: 'Export successful!',
-        description: 'JSON file downloaded',
-      })
-    } catch (error) {
-      toast({
-        title: 'Export failed',
-        description: 'Failed to export JSON file',
-        variant: 'destructive',
-      })
-    }
-  }
-
-  const handleImportJSON = async () => {
-    try {
-      const data = await importFromJSON()
-      onImport(data)
-      toast({
-        title: 'Import successful!',
-        description: 'Syllabus data imported from JSON',
-      })
-    } catch (error) {
-      toast({
-        title: 'Import failed',
-        description: 'Failed to import JSON file',
-        variant: 'destructive',
-      })
-    }
-  }
-
-  const handleReset = () => {
-    if (confirm('Are you sure you want to reset to default values? This will clear all your changes.')) {
+  const handleRestoreTemplate = () => {
+    if (
+      confirm(
+        'Restore this form to the original template you opened?\n\nAny edits you made will be discarded, but the template content will come back.'
+      )
+    ) {
       onReset()
       toast({
-        title: 'Reset complete',
-        description: 'Form reset to default ICT 101 values',
+        title: 'Template restored',
+        description: 'Form fields match the template you opened again.',
+      })
+    }
+  }
+
+  const handleClear = () => {
+    if (
+      confirm(
+        'Are you sure you want to clear all syllabus details already entered in this form?\n\nThis will wipe every field. You can still use “Restore Template” afterward to bring the original template back.'
+      )
+    ) {
+      onClear()
+      toast({
+        title: 'Form cleared',
+        description: 'All syllabus details were removed from the form.',
       })
     }
   }
 
   return (
-    <div className="flex flex-wrap gap-2 p-4 bg-background border-b sticky top-0 z-10">
-      <Button onClick={handleCopy} variant="outline" size="sm">
-        <Copy className="h-4 w-4 mr-2" />
-        Copy
-      </Button>
+    <>
+      <div className="flex flex-wrap gap-2 p-4 bg-background border-b sticky top-0 z-10">
+        <Button onClick={handleCopy} variant="outline" size="sm">
+          <Copy className="h-4 w-4 mr-2" />
+          Copy
+        </Button>
 
-      <Button onClick={handleExportPDF} variant="outline" size="sm">
-        <FileText className="h-4 w-4 mr-2" />
-        Export PDF
-      </Button>
+        <Button onClick={handleExportPDF} variant="outline" size="sm">
+          <FileText className="h-4 w-4 mr-2" />
+          Export PDF
+        </Button>
 
-      <Button onClick={handleExportDocx} variant="outline" size="sm">
-        <FileDown className="h-4 w-4 mr-2" />
-        Export DOCX
-      </Button>
+        <Button onClick={handleExportDocx} variant="outline" size="sm">
+          <FileDown className="h-4 w-4 mr-2" />
+          Export DOCX
+        </Button>
 
-      <div className="h-6 border-l border-border mx-1" />
+        <div className="h-6 border-l border-border mx-1" />
 
-      <Button onClick={handleImportJSON} variant="outline" size="sm">
-        <Upload className="h-4 w-4 mr-2" />
-        Import JSON
-      </Button>
+        <Button onClick={() => setSaveOpen(true)} variant="outline" size="sm">
+          <Save className="h-4 w-4 mr-2" />
+          Save Template
+        </Button>
 
-      <Button onClick={handleExportJSON} variant="outline" size="sm">
-        <Download className="h-4 w-4 mr-2" />
-        Export JSON
-      </Button>
+        <Button onClick={handleRestoreTemplate} variant="outline" size="sm">
+          <RotateCcw className="h-4 w-4 mr-2" />
+          Restore Template
+        </Button>
 
-      <div className="h-6 border-l border-border mx-1" />
+        <Button onClick={handleClear} variant="outline" size="sm">
+          <Eraser className="h-4 w-4 mr-2" />
+          Clear Form
+        </Button>
+      </div>
 
-      <Button onClick={handleReset} variant="outline" size="sm">
-        <RotateCcw className="h-4 w-4 mr-2" />
-        Reset
-      </Button>
-    </div>
+      <SaveTemplateDialog
+        syllabus={syllabus}
+        open={saveOpen}
+        onClose={() => setSaveOpen(false)}
+        onSaved={name =>
+          toast({
+            title: 'Template saved',
+            description: `"${name}" is now on the homepage.`,
+          })
+        }
+      />
+    </>
   )
 }

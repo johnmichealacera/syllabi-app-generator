@@ -1,6 +1,6 @@
-# BGFC Syllabus Generator
+# e-Library Syllabi Management System for BGFC
 
-A production-ready web application for generating submission-ready syllabi in the exact Bucas Grande Foundation College (BGFC) format.
+A production-ready web application for generating submission-ready syllabi in the current Bucas Grande Foundation College (BGFC) format.
 
 ## Features
 

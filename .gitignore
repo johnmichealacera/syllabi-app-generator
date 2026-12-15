@@ -45,3 +45,9 @@ logs
 
 # OS
 Thumbs.db
+
+# Local reference / print-debug artifacts (not for deploy)
+/PF 101.docx
+/scripts/
+*.pdf
+!public/**/*.pdf

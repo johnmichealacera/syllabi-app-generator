@@ -1,51 +1,91 @@
-export type WeekRow = {
-  week: number | string
-  topics: string
-  outcomes: string
-  activities: string
+export type GradingItem = {
+  name: string
+  percent: string
+  note?: string
 }
 
-export type TermBlock = {
-  name: 'Prelim' | 'Midterm' | 'Pre-Final' | 'Final'
-  rows: WeekRow[]
+export type TeachingLearningRow = {
+  clos: string
+  lilos: string[]
+  topics: string[]
+  tlas: string[]
+  assessmentTasks: string[]
+  resources: string[]
+  allocation: string
 }
 
 export type Syllabus = {
-  institutionName: string
-  institutionAddress: string
-
   courseCode: string
   courseTitle: string
-  courseCredit: string
-  contactHours: string
+  programName: string
+  instructorName: string
+  creditUnits: string
+  contactNo: string
   prerequisite: string
+  emailAddress: string
+  termAcademicYear: string
+  hoursPerWeek: string
+  courseDescription: string
 
   visionText: string
+  missionIntro: string
   missionBullets: string[]
   institutionObjectives: string[]
 
-  courseDescription: string
-  learningOutcomes: string[]
+  programVision: string
+  programMission: string
+  programGoals: string[]
 
-  terms: TermBlock[] // exactly four blocks in order
+  pilos: string[]
+  clos: string[]
+  /** piloCloMatrix[piloIndex][cloIndex] */
+  piloCloMatrix: boolean[][]
 
-  teachingActivities: string[]
-  assessmentBreakdown: string[] // strings like "Major Exams – 40%"
+  teachingLearningPlan: TeachingLearningRow[]
 
-  referencesYearFilter: string // e.g., "2021+"
   referencesList: string[]
+  websites: string[]
+  referencesYearFilter: string
 
-  dateRevised?: string // optional since it's now dynamic
-  effectivity: string
+  gradingComponents: GradingItem[]
+  termGradeWeights: GradingItem[]
+  gradingNote: string
+
+  courseRequirements: string[]
+  coursePolicies: string[]
+  classroomManagementPolicies: string[]
+
+  gradingRubricsNote: string
 
   preparedByName: string
   preparedByTitle: string
   reviewedByName: string
   reviewedByTitle: string
-  notedByName: string
-  notedByTitle: string
   approvedByName: string
   approvedByTitle: string
+}
+
+export type Faculty =
+  | 'information-technology'
+  | 'education'
+  | 'criminology'
+  | 'business'
+
+export type SyllabusTemplate = {
+  id: string
+  name: string
+  faculty: Faculty
+  description: string
+  builtIn: boolean
+  syllabus: Syllabus
+  updatedAt: string
+}
+
+export const FACULTY_LABELS: Record<Faculty, string> = {
+  'information-technology': 'Information Technology',
+  education: 'Education',
+  criminology: 'Criminology',
+  business: 'Business',
 }
 
 export type ExportFormat = 'copy' | 'pdf' | 'docx' | 'json'
