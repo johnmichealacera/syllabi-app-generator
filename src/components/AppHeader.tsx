@@ -1,7 +1,7 @@
 'use client'
 
 import React from 'react'
-import Link, { type LinkProps } from 'next/link'
+import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { BookOpen, LayoutTemplate } from 'lucide-react'
 
@@ -20,7 +20,7 @@ function NavLink({
   icon,
   active,
 }: {
-  href: LinkProps['href']
+  href: '/' | '/manual'
   label: string
   icon: React.ReactNode
   active: boolean
