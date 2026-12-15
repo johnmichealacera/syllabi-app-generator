@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="BGFC e-Library">
+  <defs>
+    <linearGradient id="elib-tile" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0B3A4A"/>
+      <stop offset="1" stop-color="#0F5C4C"/>
+    </linearGradient>
+    <linearGradient id="elib-accent" x1="18" y1="14" x2="46" y2="50" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2DD4BF"/>
+      <stop offset="1" stop-color="#34D399"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#elib-tile)"/>
+  <rect x="6" y="6" width="52" height="52" rx="10" fill="#062832" opacity="0.35"/>
+  <path
+    fill="#F8FAFC"
+    d="M32 18.5c-3.2-2.2-7.4-3.5-12.2-3.5-2.1 0-4.1.3-5.8.8v32.2c1.8-.7 4-.1 6.1-1.1 3.7-1.7 7.7-1.7 11.9 0V18.5z"
+  />
+  <path
+    fill="#E2E8F0"
+    d="M32 18.5c3.2-2.2 7.4-3.5 12.2-3.5 2.1 0 4.1.3 5.8.8v32.2c-1.8-.7-4-.1-6.1-1.1-3.7-1.7-7.7-1.7-11.9 0V18.5z"
+  />
+  <path stroke="#0F766E" stroke-width="1.75" stroke-linecap="round" d="M32 18.2v29.8"/>
+  <path stroke="#94A3B8" stroke-width="1.5" stroke-linecap="round" d="M16.5 24.5h9.5M16.5 29h9.5M16.5 33.5h7"/>
+  <path stroke="#94A3B8" stroke-width="1.5" stroke-linecap="round" d="M38 24.5h9.5M38 29h9.5M38 33.5h7"/>
+  <circle cx="46.5" cy="45.5" r="7.25" fill="url(#elib-accent)"/>
+  <path
+    fill="#042F2E"
+    d="M49.6 44.1c-.35-1.35-1.45-2.15-3.05-2.15-2.05 0-3.45 1.45-3.45 3.55s1.4 3.55 3.5 3.55c1.5 0 2.55-.7 3-1.95l-1.45-.4c-.25.7-.8 1.05-1.55 1.05-1.15 0-1.95-.85-1.95-2.2 0-1.3.8-2.2 1.95-2.2.75 0 1.3.35 1.5 1l1.5-.25z"
+  />
+</svg>

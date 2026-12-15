@@ -58,8 +58,9 @@
   }
 }
 
-/* Off-DOM print sheet: hidden on screen, shown only when printing */
-.print-root {
+/* Off-DOM print sheets: hidden on screen, shown only when printing */
+.print-root,
+.manual-print-root {
   display: none;
 }
 
@@ -85,7 +86,7 @@
     print-color-adjust: exact;
   }
 
-  body > *:not(.print-root) {
+  body > *:not(.print-root):not(.manual-print-root) {
     display: none !important;
   }
 
@@ -99,6 +100,41 @@
     background: #fff !important;
     font-family: Arial, Helvetica, sans-serif !important;
     font-size: 12pt !important;
+  }
+
+  .manual-print-root {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    color: #000 !important;
+    background: #fff !important;
+    font-family: Arial, Helvetica, sans-serif !important;
+    font-size: 11pt !important;
+    line-height: 1.45 !important;
+  }
+
+  .manual-print-root .manual-section {
+    page-break-inside: avoid;
+    break-inside: avoid;
+    margin-bottom: 1.25rem !important;
+  }
+
+  .manual-print-root h1 {
+    font-size: 18pt !important;
+    font-weight: 700 !important;
+  }
+
+  .manual-print-root h2 {
+    font-size: 13pt !important;
+    font-weight: 700 !important;
+    border-color: #000 !important;
+  }
+
+  .manual-print-root a {
+    color: #000 !important;
+    text-decoration: none !important;
   }
 
   .print-root * {

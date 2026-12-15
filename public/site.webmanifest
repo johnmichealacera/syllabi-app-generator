@@ -1,0 +1,29 @@
+{
+  "name": "e-Library Syllabi Management System for BGFC",
+  "short_name": "BGFC e-Library",
+  "description": "Create and export BGFC course syllabi in the F-ASA-013 format.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0B3A4A",
+  "theme_color": "#0F5C4C",
+  "icons": [
+    {
+      "src": "/brand/elibrary-mark.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/brand/elibrary-mark-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/brand/elibrary-mark-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
